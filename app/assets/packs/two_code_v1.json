@@ -1,0 +1,12 @@
+{
+  "id": "two_code_handover",
+  "version": 1,
+  "name": "Two-code handover v1",
+  "phases": ["collection", "handover"],
+  "maxSamples": 12,
+  "requiredSampleFields": ["source", "bottleCode", "labelCode"],
+  "bottleCodePattern": "^B-\\d{1,8}$",
+  "labelCodePattern": "^S-\\d{1,8}$",
+  "minReaderConfidence": 0.70,
+  "requireExactPair": true
+}
