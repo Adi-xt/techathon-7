@@ -55,7 +55,7 @@ Future<void> main() async {
   final buf = StringBuffer()
     ..writeln('JalSaakshi Code Reader Evaluation Report')
     ..writeln('Model: ${reader.modelName} (128x64 ReLU MLP + valley splitter, 13 classes: 0-9, B, S, -)')
-    ..writeln('Split: Unseen real Wikimedia bottle photos (25 held-out bottles, raw pixels, no tags)')
+    ..writeln('Held-out fixtures: 25 Wikimedia bottle photos with composited labels. OCR reads image pixels.')
     ..writeln('Total good photos: $total')
     ..writeln('Exact-read rate (both B & S exact): $exactBoth/$total ($exactPct%)')
     ..writeln('Unreadable / incomplete: $unreadable/$total')

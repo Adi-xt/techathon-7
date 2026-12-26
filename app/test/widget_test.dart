@@ -2,6 +2,7 @@ import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:jalsaakshi/domain/intake.dart';
 import 'package:jalsaakshi/domain/matcher.dart';
 import 'package:jalsaakshi/domain/models.dart';
 import 'package:jalsaakshi/main.dart';
@@ -9,6 +10,7 @@ import 'package:jalsaakshi/platform/alert_port.dart';
 import 'package:jalsaakshi/storage/database.dart';
 import 'package:jalsaakshi/storage/photo_store.dart';
 import 'package:jalsaakshi/ui/app_controller.dart';
+import 'package:jalsaakshi/ui/capture_screen.dart';
 import 'package:jalsaakshi/ui/review_screen.dart';
 
 void main() {
@@ -51,6 +53,58 @@ void main() {
     expect(find.text('Rampur village'), findsOneWidget);
     await tester.pumpWidget(const SizedBox.shrink());
     await tester.pump(const Duration(milliseconds: 10));
+  });
+
+  testWidgets(
+      'Collection requires a bottle code in the field note',
+      (WidgetTester tester) async {
+    final batch = (await tester.runAsync(() async {
+      final id = await controller.repository.createBatch(
+        name: 'Test route',
+        code: 'JS-041',
+        rows: const [
+          JobSheetRow(source: 'School tap', bottleCode: 'B-42', labelCode: 'S-1'),
+        ],
+      );
+      return controller.repository.getBatchView(id);
+    }))!;
+
+    await tester.pumpWidget(MaterialApp(
+      home: CaptureScreen(
+        controller: controller,
+        batchId: batch.batch.id,
+        sampleId: batch.samples.single.sample.id,
+      ),
+    ));
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 150)),
+    );
+    await tester.pump();
+
+    final input = find.byType(TextField);
+    final confirm = find.text('Read back & confirm');
+    expect(find.text('Use demo voice note'), findsNothing);
+    await tester.ensureVisible(input);
+    await tester.enterText(input, 'School tap');
+    await tester.ensureVisible(confirm);
+    await tester.tap(confirm);
+    await tester.pump();
+    expect(
+      find.text('Enter the B-code printed on the bottle before confirming.'),
+      findsOneWidget,
+    );
+    expect(find.text('Use camera'), findsNothing);
+
+    await tester.ensureVisible(input);
+    await tester.enterText(input, 'School tap, B-42');
+    await tester.ensureVisible(confirm);
+    await tester.runAsync(() async {
+      await tester.tap(confirm);
+      await Future<void>.delayed(const Duration(milliseconds: 150));
+    });
+    await tester.pump();
+    expect(find.text('Use camera'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets(

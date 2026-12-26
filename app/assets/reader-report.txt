@@ -1,6 +1,6 @@
 JalSaakshi Code Reader Evaluation Report
 Model: TagCharMLP-v3-Real (128x64 ReLU MLP + valley splitter, 13 classes: 0-9, B, S, -)
-Split: Unseen real Wikimedia bottle photos (25 held-out bottles, raw pixels, no tags)
+Held-out fixtures: 25 Wikimedia bottle photos with composited labels. OCR reads image pixels.
 Total good photos: 25
 Exact-read rate (both B & S exact): 25/25 (100.0%)
 Unreadable / incomplete: 0/25

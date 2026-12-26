@@ -1034,6 +1034,21 @@ class _HeroBanner extends StatelessWidget {
               ),
             ),
           ),
+          if (!wide)
+            Positioned.fill(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    colors: [
+                      JalTheme.heroBg,
+                      JalTheme.heroBg.withValues(alpha: 0.88),
+                      JalTheme.heroBg.withValues(alpha: 0.58),
+                    ],
+                    stops: const [0.0, 0.55, 1.0],
+                  ),
+                ),
+              ),
+            ),
           Center(
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 1216),
