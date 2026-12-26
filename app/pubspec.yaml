@@ -75,7 +75,12 @@ flutter:
   # included with your application, so that you can use the icons in
   # the material Icons class.
   uses-material-design: true
+  fonts:
+    - family: Noto Sans Devanagari
+      fonts:
+        - asset: assets/fonts/NotoSansDevanagari.ttf
   assets:
+    - assets/fonts/OFL-NotoSansDevanagari.txt
     - assets/gate-report.txt
     - assets/reader-report.txt
     - assets/models/photo_gate_model.json

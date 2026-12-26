@@ -54,7 +54,7 @@ Future<void> main() async {
   final buf = StringBuffer()
     ..writeln('JalSaakshi Photo Gate Evaluation Report')
     ..writeln('Model: ${gate.modelName} (16-feature 32x16 ReLU MLP, threshold 0.80)')
-    ..writeln('Split: Unseen real Wikimedia bottles/blur/glare (25 held-out bottles x 4 classes)')
+    ..writeln('Held-out fixtures: 25 Wikimedia bottle photos with composited labels and simulated defects (100 images).')
     ..writeln('Total photos: $total | Overall accuracy: $correct/$total ($accPct%)')
     ..writeln('False-accept count (bad called good): $falseAccepts ($faPct%)')
     ..writeln('')

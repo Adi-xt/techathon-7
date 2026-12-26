@@ -30,6 +30,7 @@ class CaptureScreen extends StatefulWidget {
 class _CaptureScreenState extends State<CaptureScreen> {
   final _noteCtrl = TextEditingController();
   bool _busy = false;
+  String? _noteError;
   bool _voiceOn = false;
   late final Stream<BatchView?> _batchStream;
 
@@ -177,7 +178,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
               ),
               const SizedBox(height: 16),
               if (needsSourceConfirm)
-                _buildSourceStep(sampleView)
+                _buildSourceStep(sampleView, demo: batchView.batch.demo)
               else
                 _buildPhotoStep(batchView, sampleView, phase),
             ],
@@ -217,7 +218,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
     );
   }
 
-  Widget _buildSourceStep(SampleView s) {
+  Widget _buildSourceStep(SampleView s, {required bool demo}) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -245,7 +246,10 @@ class _CaptureScreenState extends State<CaptureScreen> {
                             seconds: 5,
                           );
                           if (mounted && text.isNotEmpty) {
-                            setState(() => _noteCtrl.text = text);
+                            setState(() {
+                              _noteCtrl.text = text;
+                              _noteError = null;
+                            });
                           }
                         } catch (e) {
                           if (mounted) {
@@ -261,28 +265,36 @@ class _CaptureScreenState extends State<CaptureScreen> {
                 label: Text(
                   _busy
                       ? c.t('Listening / transcribing…', 'सुन रहा है…')
-                      : c.t('Record 5s voice note', 'रिकॉर्ड करें'),
+                      : c.t('Record voice note', 'रिकॉर्ड करें'),
                 ),
               ),
-            OutlinedButton.icon(
-              onPressed: () async {
-                final text =
-                    await c.speech.transcribeDemoOrAudio(hindi: c.isHindi);
-                setState(() => _noteCtrl.text = text);
-              },
-              icon: const Icon(Icons.mic_none, size: 18),
-              label: Text(c.t('Use demo voice note', 'डेमो नोट')),
-            ),
+            if (demo)
+              OutlinedButton.icon(
+                onPressed: _busy
+                    ? null
+                    : () => setState(() {
+                          _noteCtrl.text =
+                              '${s.sample.sourceLabel}, ${s.sample.bottleCode}';
+                          _noteError = null;
+                        }),
+                icon: const Icon(Icons.mic_none, size: 18),
+                label: Text(c.t('Use demo voice note', 'डेमो नोट')),
+              ),
           ],
         ),
         const SizedBox(height: 16),
         TextField(
           controller: _noteCtrl,
           maxLines: 3,
-          decoration: const InputDecoration(
-            labelText: 'Field note',
-            hintText: 'School tap, bottle 17',
-            border: OutlineInputBorder(),
+          onChanged: (_) {
+            if (_noteError != null) setState(() => _noteError = null);
+          },
+          decoration: InputDecoration(
+            labelText: c.t('Field note', 'फ़ील्ड नोट'),
+            hintText: c.t('Example: School tap, B-17', 'उदाहरण: स्कूल का नल, B-17'),
+            errorText: _noteError,
+            errorMaxLines: 3,
+            border: const OutlineInputBorder(),
           ),
         ),
         const SizedBox(height: 18),
@@ -291,7 +303,7 @@ class _CaptureScreenState extends State<CaptureScreen> {
           runSpacing: 10,
           children: [
             FilledButton.icon(
-              onPressed: () => _confirmSource(s),
+              onPressed: _busy ? null : () => _confirmSource(s),
               icon: const Icon(Icons.check, size: 18),
               label: Text(c.t('Read back & confirm', 'पुष्टि करें')),
             ),
@@ -309,9 +321,10 @@ class _CaptureScreenState extends State<CaptureScreen> {
   Future<void> _confirmSource(SampleView s) async {
     final text = _noteCtrl.text.trim();
     if (text.isEmpty) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Enter or record a field note first.')),
-      );
+      setState(() => _noteError = c.t(
+            'Enter or record a field note first.',
+            'पहले फ़ील्ड नोट लिखें या रिकॉर्ड करें।',
+          ));
       return;
     }
 
@@ -322,7 +335,13 @@ class _CaptureScreenState extends State<CaptureScreen> {
         'I cannot certify water safety or approve samples. Refer to the lab.',
         'मैं पानी की सुरक्षा तय नहीं कर सकती। लैब से जाँच कराएँ।',
       );
-    } else if (parsed.bottle != null && parsed.bottle != s.sample.bottleCode) {
+    } else if (parsed.bottle == null) {
+      setState(() => _noteError = c.t(
+            'Enter the B-code printed on the bottle before confirming.',
+            'पुष्टि करने से पहले बोतल पर छपा B-कोड लिखें।',
+          ));
+      return;
+    } else if (parsed.bottle != s.sample.bottleCode) {
       warning =
           'You said ${parsed.bottle}. Job sheet lists ${s.sample.bottleCode}.';
     }

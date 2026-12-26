@@ -1,6 +1,6 @@
 JalSaakshi Photo Gate Evaluation Report
 Model: PhotoGateMLP-v3-Real (16-feature 32x16 ReLU MLP, threshold 0.80)
-Split: Unseen real Wikimedia bottles/blur/glare (25 held-out bottles x 4 classes)
+Held-out fixtures: 25 Wikimedia bottle photos with composited labels and simulated defects (100 images).
 Total photos: 100 | Overall accuracy: 98/100 (98.0%)
 False-accept count (bad called good): 0 (0.0%)
 

@@ -43,8 +43,26 @@
 
   <title>jalsaakshi</title>
   <link rel="manifest" href="manifest.json">
+  <style>
+    #offline-install-status {
+      position: fixed;
+      z-index: 10;
+      right: 1rem;
+      bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+      max-width: calc(100vw - 2rem);
+      box-sizing: border-box;
+      padding: 0.6rem 0.9rem;
+      border: 1px solid #c4d4ce;
+      border-radius: 0.75rem;
+      background: #fffdf7;
+      color: #173d35;
+      font: 0.875rem system-ui, sans-serif;
+      pointer-events: none;
+    }
+  </style>
 </head>
 <body>
+  <output id="offline-install-status" role="status" hidden></output>
   <!--
     You can customize the "flutter_bootstrap.js" script.
     This is useful to provide a custom configuration to the Flutter loader
@@ -56,6 +74,7 @@
   <script src="ocr/tesseract.min.js" defer></script>
   <script src="ocr_bridge.js" defer></script>
   <script src="speech_bridge.js" defer></script>
+  <script src="offline-register.js" defer></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

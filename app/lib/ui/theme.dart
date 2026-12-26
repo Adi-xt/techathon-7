@@ -36,6 +36,7 @@ class JalTheme {
   }) =>
       TextStyle(
         fontFamily: 'Georgia',
+        fontFamilyFallback: const ['Noto Sans Devanagari'],
         fontSize: size,
         fontWeight: weight,
         color: color,
@@ -45,6 +46,7 @@ class JalTheme {
 
   static ThemeData get light => ThemeData(
         useMaterial3: true,
+        fontFamilyFallback: const ['Noto Sans Devanagari'],
         colorScheme: ColorScheme.fromSeed(
           seedColor: primary,
           primary: primary,
