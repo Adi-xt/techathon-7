@@ -21,8 +21,14 @@ flutter analyze --no-fatal-infos
 flutter test
 dart run tool/evaluate_gate.dart
 dart run tool/evaluate_reader.dart
-flutter build web --no-wasm-dry-run
+flutter build web --web-content-hash --no-web-resources-cdn --no-wasm-dry-run
 ```
+
+## Browser offline setup
+
+Build with the flags above and serve `build/web` at the origin root over HTTPS or localhost. Open the app online and wait for **Offline ready** before disconnecting. The initial download includes the app, renderer, database runtime, OCR and speech models, so allow roughly 165 MB of browser storage. If an update is ready, close all open JalSaakshi tabs before reopening the app. Clearing site data or browser storage eviction can remove the offline copy and the device's saved cases.
+
+To verify, open the Network tab in browser developer tools, set it to **Offline**, and reload. The field desk and previously saved local cases should still open. Use the same browser profile and origin for both visits.
 
 ## Security, Encryption & Scope Disclosures
 - **Local storage & encryption**: All batches, samples, captures, readings, checks, and decisions live in a local SQLite database on the device (or browser WASM/IndexedDB on web). Database-level SQLCipher encryption is an open decision pending field requirements; note that even with SQLCipher, the key resides on the same phone, so the device lock screen is the primary access boundary. Anyone with unlocked access to the device can open both Field and Lab views.
