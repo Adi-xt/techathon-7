@@ -261,15 +261,17 @@ class _CaptureScreenState extends State<CaptureScreen> {
                 label: Text(
                   _busy
                       ? c.t('Listening / transcribing…', 'सुन रहा है…')
-                      : c.t('Record 5s voice note', 'रिकॉर्ड करें'),
+                      : c.t('Record voice note', 'रिकॉर्ड करें'),
                 ),
               ),
             OutlinedButton.icon(
-              onPressed: () async {
-                final text =
-                    await c.speech.transcribeDemoOrAudio(hindi: c.isHindi);
-                setState(() => _noteCtrl.text = text);
-              },
+              onPressed: _busy
+                  ? null
+                  : () async {
+                      final text = await c.speech
+                          .transcribeDemoOrAudio(hindi: c.isHindi);
+                      if (mounted) setState(() => _noteCtrl.text = text);
+                    },
               icon: const Icon(Icons.mic_none, size: 18),
               label: Text(c.t('Use demo voice note', 'डेमो नोट')),
             ),

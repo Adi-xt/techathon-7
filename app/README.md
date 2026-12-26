@@ -5,8 +5,11 @@ Flutter rebuild of the JalSaakshi water sample handover app (EY Techathon 7.0, M
 ## Architecture
 - **Domain (`lib/domain/`)**: Pure Dart rules core (`protocol.dart`, `intake.dart`, `matcher.dart`, `state_engine.dart`, `speech_parser.dart`, `models.dart`). Sample and batch states are derived from append-only history, never stored as mutable flags.
 - **Storage (`lib/storage/`)**: SQLite via Drift (`database.dart`, `repository.dart`) with 7 append-only tables, a partial unique active-check index, immutable expected-pair trigger, schema v1 → v2 migration, and transactional writes.
-- **Platform (`lib/platform/`)**: Swappable interfaces for photo gate (`TrainedPhotoGate` + `LocalPhotoGate`), code reader (`MlKitCodeReader` on Android, `TrainedTagReader` neural OCR everywhere, `WebTesseractReader` fallback on Web), speech (`WebSpeechPort` Whisper/Vosk on Web, `OfflineSpeechPort` / `sherpa-onnx` adapter, `FlutterTtsPort`), local notifications (`LocalAlertPort`), and share sheet (`PlatformSharePort`).
+- **Platform (`lib/platform/`)**: Swappable interfaces for photo gate (`TrainedPhotoGate` + `LocalPhotoGate`), code reader (`MlKitCodeReader` on Android, `TrainedTagReader` neural OCR everywhere, `WebTesseractReader` fallback on Web), speech (`WebSpeechPort` Whisper/Vosk on Web, Android device speech recognition, `FlutterTtsPort`), local notifications (`LocalAlertPort`), and share sheet (`PlatformSharePort`).
 - **Services (`lib/services/`)**: Capture pipeline, SHA-256 tamper-checked JSON case-file export/import (`handover_service.dart`), deterministic PDF report (`report_service.dart`), and demo seeder (`seed_service.dart`).
+
+## Android voice notes
+Select English or हिन्दी before tapping **Record voice note**. The app opens the phone's speech input provider and puts its transcript in the editable field note. Verify the source and bottle number before continuing. Cancel to keep the current note, or type it if speech input is unavailable. The installed speech provider and its language packs determine whether recognition works offline. Test both languages on the demo phone.
 
 ## Models & Reports
 - **Photo Gate (`PhotoGateMLP-v3-Real`)**: 16-feature 32×16 ReLU MLP (`assets/models/photo_gate_model.json`), evaluated in `tool/evaluate_gate.dart` → `assets/gate-report.txt`.
