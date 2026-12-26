@@ -1,0 +1,12 @@
+JalSaakshi Photo Gate Evaluation Report
+Model: PhotoGateMLP-v3-Real (16-feature 32x16 ReLU MLP, threshold 0.80)
+Split: Unseen real Wikimedia bottles/blur/glare (25 held-out bottles x 4 classes)
+Total photos: 100 | Overall accuracy: 98/100 (98.0%)
+False-accept count (bad called good): 0 (0.0%)
+
+Confusion Matrix (rows=actual, cols=predicted):
+actual \ pred   | good | blurry | glare | label_missing
+good            |   24 |      0 |     0 |             1
+blurry          |    0 |     25 |     0 |             0
+glare           |    0 |      0 |    25 |             0
+label_missing   |    0 |      0 |     1 |            24

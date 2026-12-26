@@ -1,0 +1,12 @@
+{
+  "id": "ey_mission2_water",
+  "version": 2,
+  "name": "EY Mission 2 Water Handover Pack",
+  "phases": ["collection", "handover"],
+  "maxSamples": 12,
+  "requiredSampleFields": ["source", "bottleCode", "labelCode"],
+  "bottleCodePattern": "^B-\\d{1,8}$",
+  "labelCodePattern": "^S-\\d{1,8}$",
+  "minReaderConfidence": 0.75,
+  "requireExactPair": true
+}
